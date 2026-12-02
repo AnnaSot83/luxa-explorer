@@ -1,0 +1,37 @@
+import { useEffect, useState } from 'react';
+import chain from '../chain.json';
+
+export const C = chain;
+export const BONDED = '/cosmos/staking/v1beta1/validators?status=BOND_STATUS_BONDED&pagination.limit=200';
+
+export const api = async p => {
+  const r = await fetch(C.lcd + p);
+  if (!r.ok) throw new Error(r.status + ' ' + p);
+  return r.json();
+};
+export const fmt = u => {
+  const b = BigInt(u), f = b % 1000000n;
+  return (b / 1000000n).toLocaleString() + (f ? '.' + String(f).padStart(6, '0').replace(/0+$/, '') : '');
+};
+export const short = (s, n = 10) => (s.length > 2 * n + 1 ? s.slice(0, n) + '…' + s.slice(-n) : s);
+export const ago = t => {
+  const s = Math.max(0, ((Date.now() - new Date(t)) / 1000) | 0);
+  return s < 60 ? s + 's ago' : s < 3600 ? ((s / 60) | 0) + 'm ago' : s < 86400 ? ((s / 3600) | 0) + 'h ago' : new Date(t).toLocaleDateString();
+};
+export const types = t => (t.tx?.body?.messages || []).map(m => String(m['@type']).split('.').pop()).join(', ');
+export const ibcDenom = async p =>
+  'ibc/' + [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p)))].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+// Loads data when `deps` change; refreshes every `every` ms if given.
+export function useApi(load, deps, every) {
+  const [s, setS] = useState({ data: null, error: null });
+  useEffect(() => {
+    let live = true;
+    const run = () => load().then(d => live && setS({ data: d, error: null })).catch(e => live && setS(p => ({ ...p, error: e.message })));
+    setS({ data: null, error: null });
+    run();
+    const t = every && setInterval(run, every);
+    return () => { live = false; clearInterval(t); };
+  }, deps); // eslint-disable-line
+  return s;
+}

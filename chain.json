@@ -1,0 +1,10 @@
+{
+  "name": "LUXA Explorer",
+  "chainId": "luxa-1",
+  "prefix": "luxa",
+  "denom": "uluxa",
+  "maxSupply": "1002500000000000",
+  "lcd": "https://api.luxaecosystem.xyz",
+  "rpc": "https://rpc.luxaecosystem.xyz",
+  "website": "https://luxaecosystem.xyz"
+}
