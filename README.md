@@ -20,9 +20,27 @@ npm run build   # output in dist/
 Cloudflare Pages / Vercel / Netlify: build command `npm run build`, output directory `dist`.
 The LCD server must send CORS headers (`Access-Control-Allow-Origin`) or the browser will block the requests.
 
-## Use it for another Cosmos chain
+## Add another network
 
-Edit only `chain.json` (chain ID, Bech32 prefix, base denom, max supply, LCD URL).
+Open `chains.json` and add a new object to the array after the LUXA entry. Make sure to separate entries with a comma:
+
+```json
+{
+  "id": "network-id",
+  "name": "Network Name",
+  "chainId": "chain-id-1",
+  "type": "mainnet",
+  "prefix": "prefix",
+  "denom": "ubase",
+  "display": "SYMBOL",
+  "decimals": 6,
+  "lcd": "https://network-lcd-address",
+  "rpc": "https://network-rpc-address",
+  "logo": "/logos/network-id.png"
+}
+```
+
+Replace the example values with the network's details and add its logo to `public/logos/`. Set `"type"` to `"testnet"` to show the network in the Testnet tab.
 
 ## Roadmap
 

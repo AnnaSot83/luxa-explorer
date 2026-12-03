@@ -1,0 +1,16 @@
+[
+  {
+    "id": "luxa",
+    "name": "LUXA",
+    "chainId": "luxa-1",
+    "type": "mainnet",
+    "prefix": "luxa",
+    "denom": "uluxa",
+    "display": "LUXA",
+    "decimals": 6,
+    "lcd": "https://api.luxaecosystem.xyz",
+    "rpc": "https://rpc.luxaecosystem.xyz",
+    "logo": "/android-chrome-192x192.png",
+    "website": "https://luxaecosystem.xyz"
+  }
+]

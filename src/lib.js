@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
-import chain from '../chain.json';
+import chains from '../chains.json';
 
-export const C = chain;
+export { chains };
+// C always points to the currently selected chain.
+export const C = { ...chains[0] };
+export const selectChain = id => {
+  const c = chains.find(x => x.id === id);
+  if (c && c.id !== C.id) { Object.keys(C).forEach(k => delete C[k]); Object.assign(C, c); }
+};
 export const BONDED = '/cosmos/staking/v1beta1/validators?status=BOND_STATUS_BONDED&pagination.limit=200';
 
 export const api = async p => {
@@ -10,8 +16,8 @@ export const api = async p => {
   return r.json();
 };
 export const fmt = u => {
-  const b = BigInt(u), f = b % 1000000n;
-  return (b / 1000000n).toLocaleString() + (f ? '.' + String(f).padStart(6, '0').replace(/0+$/, '') : '');
+  const d = C.decimals ?? 6, base = 10n ** BigInt(d), b = BigInt(u), f = b % base;
+  return (b / base).toLocaleString() + (f ? '.' + String(f).padStart(d, '0').replace(/0+$/, '') : '');
 };
 export const short = (s, n = 10) => (s.length > 2 * n + 1 ? s.slice(0, n) + '…' + s.slice(-n) : s);
 export const ago = t => {
