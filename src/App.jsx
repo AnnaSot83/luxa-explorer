@@ -4,6 +4,7 @@ import { C, chains, selectChain } from './lib.js';
 import { Directory, Home, Block, Tx, Validators, Account, Ibc } from './pages.jsx';
 import { Home as HomeIcon, BarChart3, Globe, Network } from 'lucide-react';
 import { KeplrButton } from './keplr.jsx';
+import Social from './Social.jsx';
 
 function Shell() {
   const nav = useNavigate();
@@ -80,6 +81,7 @@ function Shell() {
       <footer>
         <div>Open source · Apache-2.0 · <a href="https://github.com/luxaecosystem/luxa-explorer">Source code</a> · <a href="https://luxaecosystem.xyz">luxaecosystem.xyz</a> · <a href="https://x.com/luxaecosystem">X</a> · <a href="https://t.me/LuxaCommunity">Telegram</a> · <a href="https://discord.gg/d9sXkQ7g8a">Discord</a> · Built by the LUXA community</div>
         <div>Never share your seed phrase. LUXA will never ask for it.</div>
+        <Social />
       </footer>
     </>
   );
