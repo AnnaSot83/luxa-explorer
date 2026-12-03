@@ -79,7 +79,7 @@ function Shell() {
           </Routes>)}
       </main>
       <footer>
-        <div>Open source · Apache-2.0 · <a href="https://github.com/luxaecosystem/luxa-explorer">Source code</a> · <a href="https://luxaecosystem.xyz">luxaecosystem.xyz</a> · <a href="https://x.com/luxaecosystem">X</a> · <a href="https://t.me/LuxaCommunity">Telegram</a> · <a href="https://discord.gg/d9sXkQ7g8a">Discord</a> · Built by the LUXA community</div>
+        <div>Open source · Apache-2.0 · <a href="https://github.com/luxaecosystem/luxa-explorer">Source code</a> · <a href="https://luxaecosystem.xyz">luxaecosystem.xyz</a> · Built by the LUXA community</div>
         <div>Never share your seed phrase. LUXA will never ask for it.</div>
         <Social />
       </footer>
