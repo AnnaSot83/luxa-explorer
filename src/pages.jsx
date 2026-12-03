@@ -6,23 +6,28 @@ const need = (v, re) => { if (!re.test(v || '')) throw new Error('Invalid input'
 
 export function Home() {
   const s = useApi(async () => {
-    const [latest, sup, vals] = await Promise.all([
+    const [latest, sup, vals, pool] = await Promise.all([
       api('/cosmos/base/tendermint/v1beta1/blocks/latest'),
       api('/cosmos/bank/v1beta1/supply/by_denom?denom=' + C.denom),
-      api(BONDED)]);
+      api(BONDED),
+      api('/cosmos/staking/v1beta1/pool')]);
     const h = Number(latest.block.header.height);
     const prev = await Promise.all([1, 2, 3, 4, 5, 6, 7].map(i => api('/cosmos/base/tendermint/v1beta1/blocks/' + (h - i)).catch(() => null)));
-    return { h, blocks: [latest, ...prev.filter(Boolean)], supply: BigInt(sup.amount.amount), vals: vals.validators.length };
+    return {
+      h, blocks: [latest, ...prev.filter(Boolean)],
+      supply: BigInt(sup.amount.amount),
+      staked: BigInt(pool.pool.bonded_tokens),
+      vals: vals.validators.length };
   }, [], 8000);
   return (
     <Load s={s}>{d => {
-      const cap = BigInt(C.maxSupply);
+      const pct = d.supply > 0n ? Number((d.staked * 10000n) / d.supply) / 100 : 0;
       return (<>
         <div className="cards">
           <Card k="Latest block" v={<Link to={'/block/' + d.h}>{d.h.toLocaleString()}</Link>} hint="A new block is added every few seconds" />
           <Card k="Validators" v={d.vals} hint="Computers that secure the network" />
-          <Card k="LUXA in existence" v={fmt(d.supply)} hint="Total supply read from the chain" />
-          <Card k="Fixed supply check" v={d.supply === cap ? '✓ Matches the cap' : '⚠ Differs from cap'} hint={'Maximum: ' + fmt(cap) + ' LUXA'} />
+          <Card k="Total supply" v={fmt(d.supply) + ' LUXA'} hint="Read live from the chain" />
+          <Card k="Staked LUXA" v={fmt(d.staked)} hint={pct + '% of the supply is staked'} />
         </div>
         <h2>Latest blocks <span className="live">● live</span></h2>
         <Table head={['Height', 'Time', 'Txs', 'Proposer']} rows={d.blocks.map(b => [
@@ -32,7 +37,6 @@ export function Home() {
     }}</Load>
   );
 }
-
 export function Block() {
   const { h } = useParams();
   const s = useApi(async () => {
