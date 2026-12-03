@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { C, chains, BONDED, api, fmt, short, ago, types, ibcDenom, useApi } from './lib.js';
+import { C, chains, BONDED, api, fmt, fmtCompact, short, ago, types, ibcDenom, useApi } from './lib.js';
 import { Card, Pill, Copy, Table, Load } from './ui.jsx';
 
 const need = (v, re) => { if (!re.test(v || '')) throw new Error('Invalid input'); return v; };
@@ -51,7 +51,7 @@ export function Home() {
         <div className="cards">
           <Card k="Latest block" v={<Link to={to('/block/' + d.h)}>{d.h.toLocaleString()}</Link>} hint="A new block is added every few seconds" />
           <Card k="Validators" v={d.vals} hint="Computers that secure the network" />
-          <Card k="Total supply" v={fmt(d.supply) + ' ' + C.display} hint="Read live from the chain" />
+          <Card k="Total supply" v={fmtCompact(d.supply) + ' ' + C.display} hint="Read live from the chain; large values are abbreviated" />
           <Card k={'Staked ' + C.display} v={fmt(d.staked)} hint={pct + '% of the supply is staked'} />
         </div>
         <h2>Latest blocks <span className="live">● live</span></h2>
