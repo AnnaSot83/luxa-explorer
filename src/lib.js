@@ -16,13 +16,10 @@ export const api = async p => {
   return r.json();
 };
 export const fmt = u => {
-  const d = C.decimals ?? 6, base = 10n ** BigInt(d), b = BigInt(u), f = b % base;
-  return (b / base).toLocaleString() + (f ? '.' + String(f).padStart(d, '0').replace(/0+$/, '') : '');
-};
-export const fmtExact = u => {
   const d = C.decimals ?? 6, base = 10n ** BigInt(d), amount = BigInt(u);
-  const fraction = String(amount % base).padStart(d, '0');
-  return (amount / base).toLocaleString('en-US') + (d ? '.' + fraction : '');
+  const whole = (amount / base).toLocaleString('en-US');
+  const fraction = String(amount % base).padStart(d, '0').replace(/0+$/, '');
+  return fraction ? `${whole}.${fraction}` : whole;
 };
 export const short = (s, n = 10) => (s.length > 2 * n + 1 ? s.slice(0, n) + '…' + s.slice(-n) : s);
 export const ago = t => {
