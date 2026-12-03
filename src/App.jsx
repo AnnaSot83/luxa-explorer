@@ -11,9 +11,14 @@ function Shell() {
   const unknown = seg[0] && !chains.some(c => c.id === seg[0]);
   selectChain(seg[0]); // the first URL segment picks the chain, e.g. #/luxa/validators
   const [q, setQ] = useState('');
+  const [logoOk, setLogoOk] = useState(true);
   const [theme, setTheme] = useState(() => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
-  useEffect(() => { document.title = C.name + ' Explorer · ' + C.chainId; }, [C.id]);
+  useEffect(() => {
+    document.title = C.name + ' Explorer · ' + C.chainId;
+    setLogoOk(Boolean(C.logo));
+  }, [C.id]);
 
   const go = e => {
     e.preventDefault();
@@ -28,8 +33,12 @@ function Shell() {
     <>
       <header>
         <Link className="brand" to={'/' + C.id}>
-          <img src={C.logo} alt="" width="30" height="30" />
-          {C.name} <span>Explorer</span>
+          {C.logo && logoOk ? (
+            <img src={C.logo} alt={C.name} title={C.name} width="30" height="30" onError={() => setLogoOk(false)} />
+          ) : (
+            C.name
+          )}{' '}
+          <span>Explorer</span>
         </Link>
         {chains.length > 1 && (
           <select className="chain" aria-label="Select network" value={C.id} onChange={e => nav('/' + e.target.value)}>

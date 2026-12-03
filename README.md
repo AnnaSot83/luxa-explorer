@@ -42,6 +42,12 @@ Open `chains.json` and add a new object to the array after the LUXA entry. Make 
 
 Replace the example values with the network's details and add its logo to `public/logos/`. Set `"type"` to `"testnet"` to show the network in the Testnet tab.
 
+### Adding a Chain Logo
+
+1. Place a square logo image (`PNG` or `SVG`, recommended `128x128` or `192x192`) inside `public/logos/` (e.g. `public/logos/osmosis.png`).
+2. Set `"logo": "/logos/<filename>"` on your chain object in `chains.json`.
+3. If `logo` is omitted or fails to load, the explorer hides the broken image and displays the chain name.
+
 ## Roadmap
 
 - [x] Home, blocks, transactions, validators, accounts, IBC

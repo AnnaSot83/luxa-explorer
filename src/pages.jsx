@@ -22,7 +22,7 @@ export function Directory() {
       <div className="grid">
         {list.map(c => (
           <Link key={c.id} to={'/' + c.id} className="net">
-            {c.logo && <img src={c.logo} alt="" />}<b>{c.name}</b><span>{c.denom}</span>
+            {c.logo && <img src={c.logo} alt="" onError={e => { e.currentTarget.hidden = true; }} />}<b>{c.name}</b><span>{c.denom}</span>
           </Link>))}
       </div>) : <p className="muted">No networks here yet.</p>}
   </>);
