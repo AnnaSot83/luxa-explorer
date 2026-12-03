@@ -1,3 +1,5 @@
+<img width="1317" height="620" alt="image" src="https://github.com/user-attachments/assets/85b5bf72-a1df-4f33-802a-581a0fae1e79" />
+
 # LUXA Explorer (React)
 
 Open-source block explorer for the LUXA Network (`luxa-1`), built with React, Vite and React Router. It reads directly from the public LCD (REST) endpoint: no backend needed.
