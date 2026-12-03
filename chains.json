@@ -11,6 +11,11 @@
     "lcd": "https://api.luxaecosystem.xyz",
     "rpc": "https://rpc.luxaecosystem.xyz",
     "logo": "/android-chrome-192x192.png",
-    "website": "https://luxaecosystem.xyz"
+    "website": "https://luxaecosystem.xyz",
+    "assets": [
+      { "denom": "ushard", "display": "SHARD", "decimals": 6 },
+      { "denom": "uosmo", "display": "OSMO (IBC)", "decimals": 6 }
+    ],
+    "ibcNotes": { "channel-0": "Osmosis testnet · not for use" }
   }
 ]

@@ -34,12 +34,8 @@ function Shell() {
     <>
       <header>
         <Link className="brand" to={'/' + C.id}>
-          {C.logo && logoOk ? (
-            <img src={C.logo} alt={C.name} title={C.name} width="30" height="30" onError={() => setLogoOk(false)} />
-          ) : (
-            C.name
-          )}{' '}
-          <span>Explorer</span>
+          {C.logo && logoOk && <img src={C.logo} alt="" width="30" height="30" onError={() => setLogoOk(false)} />}
+          {C.name} <span>Explorer</span>
         </Link>
         {chains.length > 1 && (
           <select className="chain" aria-label="Select network" value={C.id} onChange={e => nav('/' + e.target.value)}>
