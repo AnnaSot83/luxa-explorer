@@ -5,7 +5,7 @@ body{margin:0;color:var(--tx);font:15px/1.55 Inter,system-ui,Segoe UI,Arial,sans
 a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:12px 22px;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--tx);letter-spacing:.5px}.brand:hover{text-decoration:none}.brand span{color:var(--ac);font-weight:300}
-nav{display:flex;gap:6px;margin-left:8px}nav a{color:var(--mut);padding:6px 12px;border-radius:999px}nav a:hover{background:var(--card);color:var(--tx);text-decoration:none}
+nav{display:flex;gap:6px;margin-left:8px}nav a{display:inline-flex;align-items:center;gap:8px;color:var(--mut);padding:6px 12px;border-radius:999px}nav a:hover{background:var(--card);color:var(--tx);text-decoration:none}
 #theme{margin-left:auto;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px}
 .hero{text-align:center;padding:64px 20px 34px}.hero h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.15;letter-spacing:-.5px}
 .hero h1 span{background:linear-gradient(90deg,var(--ac),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent}

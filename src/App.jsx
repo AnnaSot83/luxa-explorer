@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { HashRouter, Routes, Route, NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { C, chains, selectChain } from './lib.js';
 import { Directory, Home, Block, Tx, Validators, Account, Ibc } from './pages.jsx';
+import { Home as HomeIcon, BarChart3, Globe, Network } from 'lucide-react';
 
 function Shell() {
   const nav = useNavigate();
@@ -35,10 +36,10 @@ function Shell() {
             {chains.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>)}
         <nav>
-          <NavLink to="/" end>Networks</NavLink>
-          <NavLink to={'/' + C.id} end>Home</NavLink>
-          <NavLink to={`/${C.id}/validators`}>Validators</NavLink>
-          <NavLink to={`/${C.id}/ibc`}>IBC</NavLink>
+          <NavLink to={'/' + C.id} end><HomeIcon size={16} /> Home</NavLink>
+          <NavLink to="/" end><Globe size={16} /> Networks</NavLink>
+          <NavLink to={`/${C.id}/validators`}><BarChart3 size={16} /> Validators</NavLink>
+          <NavLink to={`/${C.id}/ibc`}><Network size={16} /> IBC</NavLink>
         </nav>
         <button id="theme" aria-label="Switch theme" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>◐</button>
       </header>
