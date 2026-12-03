@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route, NavLink, Link, useNavigate, useLocation } fr
 import { C, chains, selectChain } from './lib.js';
 import { Directory, Home, Block, Tx, Validators, Account, Ibc } from './pages.jsx';
 import { Home as HomeIcon, BarChart3, Globe, Network } from 'lucide-react';
+import { KeplrButton } from './keplr.jsx';
 
 function Shell() {
   const nav = useNavigate();
@@ -50,6 +51,7 @@ function Shell() {
           <NavLink to={`/${C.id}/validators`}><BarChart3 size={16} /> Validators</NavLink>
           <NavLink to={`/${C.id}/ibc`}><Network size={16} /> IBC</NavLink>
         </nav>
+        <KeplrButton />
         <button id="theme" aria-label="Switch theme" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>◐</button>
       </header>
       <section className={'hero' + (seg.length > 1 ? ' mini' : '')}>
@@ -79,7 +81,7 @@ function Shell() {
             <Route path="*" element={<p>Page not found.</p>} />
           </Routes>)}
       </main>
-      <footer>Open source · Apache-2.0 · <a href="https://github.com/luxaecosystem">github.com/luxaecosystem</a> · <a href="https://luxaecosystem.xyz">luxaecosystem.xyz</a> · Built with ❤️ for the Cosmos ecosystem</footer>
+      <footer>Open source · Apache-2.0 · <a href="https://github.com/luxaecosystem">github.com/luxaecosystem</a> · <a href="https://luxaecosystem.xyz">luxaecosystem.xyz</a> · Built by the LUXA community</footer>
     </>
   );
 }

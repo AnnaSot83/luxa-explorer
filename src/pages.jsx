@@ -40,8 +40,8 @@ export function Directory() {
       <div className="grid">
         {list.map(c => (
           <Link key={c.id} to={'/' + c.id} className="net">
-            <LogoOrText logo={c.logo} label={c.name} size={28} />
-            {!c.logo && <b>{c.name}</b>}
+            <LogoOrText logo={c.logo} label="" size={28} />
+            <b>{c.name}</b>
             <span>{c.denom}</span>
           </Link>))}
       </div>) : <p className="muted">No networks here yet.</p>}
@@ -161,7 +161,7 @@ export function Account() {
         <p className="mono">{addr} <Copy text={addr} /></p>
         <h2>Balances</h2>
         <Table head={['Denom', 'Amount']} rows={b.map(x => [
-          x.denom === C.denom ? <LogoOrText logo={C.logo} label={C.display || x.denom} size={18} /> : short(x.denom, 14),
+          x.denom === C.denom ? <><LogoOrText logo={C.logo} label="" size={18} /> {C.display}</> : short(x.denom, 14),
           fmt(x.amount),
         ])} />
         <h2>Delegations</h2>
