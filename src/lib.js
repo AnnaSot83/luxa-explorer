@@ -19,16 +19,10 @@ export const fmt = u => {
   const d = C.decimals ?? 6, base = 10n ** BigInt(d), b = BigInt(u), f = b % base;
   return (b / base).toLocaleString() + (f ? '.' + String(f).padStart(d, '0').replace(/0+$/, '') : '');
 };
-export const fmtCompact = u => {
+export const fmtExact = u => {
   const d = C.decimals ?? 6, base = 10n ** BigInt(d), amount = BigInt(u);
-  const whole = amount / base;
-  const suffix = whole >= 1_000_000_000n ? 'B' : whole >= 1_000_000n ? 'M' : whole >= 1_000n ? 'K' : '';
-  if (!suffix) return fmt(amount);
-
-  const divisor = suffix === 'B' ? 1_000_000_000n : suffix === 'M' ? 1_000_000n : 1_000n;
-  const scaled = (amount * 100n) / (base * divisor);
-  const fraction = String(scaled % 100n).padStart(2, '0').replace(/0+$/, '');
-  return (scaled / 100n).toLocaleString() + (fraction ? '.' + fraction : '') + suffix;
+  const fraction = String(amount % base).padStart(d, '0');
+  return (amount / base).toLocaleString('en-US') + (d ? '.' + fraction : '');
 };
 export const short = (s, n = 10) => (s.length > 2 * n + 1 ? s.slice(0, n) + '…' + s.slice(-n) : s);
 export const ago = t => {
