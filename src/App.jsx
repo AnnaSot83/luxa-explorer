@@ -23,14 +23,10 @@ function Shell() {
   return (
     <>
       <header>
-        <Link className="brand" to="/">
-          <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
-            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stopColor="#00ffcc" /><stop offset="1" stopColor="#38bdf8" /></linearGradient></defs>
-            <circle cx="20" cy="20" r="18" fill="#06142b" stroke="url(#g)" strokeWidth="3" />
-            <path d="M14 10h4v14h9v4H14z" fill="#fff" />
-          </svg>
-          LUXA <span>Explorer</span>
-        </Link>
+       <Link className="brand" to="/">
+  <img src="/android-chrome-192x192.png" alt="LUXA" width="30" height="30" />
+  LUXA <span>Explorer</span>
+</Link>
         <nav>
           <NavLink to="/" end>Home</NavLink>
           <NavLink to="/validators">Validators</NavLink>
