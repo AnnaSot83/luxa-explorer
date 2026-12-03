@@ -50,6 +50,16 @@ Replace the example values with the network's details and add its logo to `publi
 - [ ] Six interface languages
 - [ ] Voting-power history chart
 
+## Contributing & Validator Participation
+
+`luxa-explorer` is built as an open-source, community-maintained explorer for **`luxa-1`** and the broader Cosmos ecosystem. Validators, RPC providers, and developers are invited to participate:
+
+- **Add Your Public RPC/LCD Endpoints or Network:** Fork this repository, update `chains.json` with your CORS-enabled LCD/RPC endpoints (or add a new Cosmos SDK chain + logo in `public/logos/`), and open a Pull Request.
+- **Host a Validator Mirror:** Deploy your own instance on Cloudflare Pages, Vercel, or Netlify (`npm run build` → `dist/`) and share your mirror URL in our community channels.
+- **Build Roadmap Features:** Pick an open issue from the **Roadmap** above (Governance proposals, CosmWasm contract viewer, multi-language i18n, or voting-power charts) and submit a PR.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, CORS requirements, and Pull Request guidelines.
+
 ## License
 
 Apache-2.0
