@@ -217,7 +217,7 @@ export function Ibc() {
         <Table head={['Channel', 'Port', 'State', 'Counterparty chain', 'Counterparty channel', 'Connection', ibcHeader]}
           rows={rows.map(({ c, denom, counterpartyChain, note }) => [
             <>{c.channel_id}{note && <span className="badge-warn" title={note}>TEST</span>}</>,
-            c.port_id, c.state.replace('STATE_', ''), counterpartyChain, c.counterparty.channel_id, c.connection_hops.join(', '), <code>{denom}</code>,
+            c.port_id, c.state.replace('STATE_', ''), counterpartyChain, c.counterparty.channel_id, c.connection_hops.join(', '), <><code>{short(denom, 14)}</code><Copy text={denom} /></>,
           ])} />
       </>);
     }}</Load>
