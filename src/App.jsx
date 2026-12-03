@@ -79,7 +79,7 @@ function Shell() {
             <Route path="*" element={<p>Page not found.</p>} />
           </Routes>)}
       </main>
-      <footer>Open source · Apache-2.0 · <a href="https://github.com/luxaecosystem">github.com/luxaecosystem</a> · <a href="https://luxaecosystem.xyz">luxaecosystem.xyz</a></footer>
+      <footer>Open source · Apache-2.0 · <a href="https://github.com/luxaecosystem">github.com/luxaecosystem</a> · <a href="https://luxaecosystem.xyz">luxaecosystem.xyz</a> · Built with ❤️ for the Cosmos ecosystem</footer>
     </>
   );
 }
