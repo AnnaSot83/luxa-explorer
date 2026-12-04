@@ -33,5 +33,61 @@
     "rpc": "https://rpc.cosmos.directory/osmosis",
     "logo": "/logos/osmosis.png",
     "website": "https://osmosis.zone"
+  },
+  {
+    "id": "cosmoshub",
+    "name": "Cosmos Hub",
+    "chainId": "cosmoshub-4",
+    "type": "mainnet",
+    "prefix": "cosmos",
+    "denom": "uatom",
+    "display": "ATOM",
+    "decimals": 6,
+    "lcd": "https://rest.cosmos.directory/cosmoshub",
+    "rpc": "https://rpc.cosmos.directory/cosmoshub",
+    "logo": "/logos/cosmoshub.png",
+    "website": "https://cosmos.network"
+  },
+  {
+    "id": "celestia",
+    "name": "Celestia",
+    "chainId": "celestia",
+    "type": "mainnet",
+    "prefix": "celestia",
+    "denom": "utia",
+    "display": "TIA",
+    "decimals": 6,
+    "lcd": "https://rest.cosmos.directory/celestia",
+    "rpc": "https://rpc.cosmos.directory/celestia",
+    "logo": "/logos/celestia.png",
+    "website": "https://celestia.org"
+  },
+  {
+    "id": "akash",
+    "name": "Akash Network",
+    "chainId": "akashnet-2",
+    "type": "mainnet",
+    "prefix": "akash",
+    "denom": "uakt",
+    "display": "AKT",
+    "decimals": 6,
+    "lcd": "https://rest.cosmos.directory/akash",
+    "rpc": "https://rpc.cosmos.directory/akash",
+    "logo": "/logos/akash.png",
+    "website": "https://akash.network"
+  },
+  {
+    "id": "injective",
+    "name": "Injective",
+    "chainId": "injective-1",
+    "type": "mainnet",
+    "prefix": "inj",
+    "denom": "inj",
+    "display": "INJ",
+    "decimals": 18,
+    "lcd": "https://rest.cosmos.directory/injective",
+    "rpc": "https://rpc.cosmos.directory/injective",
+    "logo": "/logos/injective.png",
+    "website": "https://injective.com"
   }
 ]
