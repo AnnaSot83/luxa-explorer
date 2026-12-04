@@ -16,21 +16,22 @@
       { "denom": "ushard", "display": "SHARD", "decimals": 6 },
       { "denom": "uosmo", "display": "OSMO (IBC)", "decimals": 6 }
     ],
-    "ibcNotes": { "channel-0": "Osmosis testnet · not for use" }
-  }
-
+    "ibcNotes": {
+      "channel-0": "Osmosis testnet · not for use"
+    }
+  },
   {
-  "id": "osmosis",
-  "name": "Osmosis",
-  "chainId": "osmosis-1",
-  "type": "mainnet",
-  "prefix": "osmo",
-  "denom": "uosmo",
-  "display": "OSMO",
-  "decimals": 6,
-  "lcd": "https://rest.cosmos.directory/osmosis",
-  "rpc": "https://rpc.cosmos.directory/osmosis",
-  "logo": "/logos/osmosis.png",
-  "website": "https://osmosis.zone"
-}
+    "id": "osmosis",
+    "name": "Osmosis",
+    "chainId": "osmosis-1",
+    "type": "mainnet",
+    "prefix": "osmo",
+    "denom": "uosmo",
+    "display": "OSMO",
+    "decimals": 6,
+    "lcd": "https://rest.cosmos.directory/osmosis",
+    "rpc": "https://rpc.cosmos.directory/osmosis",
+    "logo": "/logos/osmosis.png",
+    "website": "https://osmosis.zone"
+  }
 ]
